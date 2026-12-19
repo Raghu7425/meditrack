@@ -1,0 +1,15 @@
+# Build output
+out/
+target/
+*.class
+
+# Runtime data written by the application (CSV files and binary backups)
+data/
+*.ser
+
+# IDE / OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
