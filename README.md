@@ -346,5 +346,5 @@ meditrack/
 | `TestRunner.java` manual tests | done: 99 tests + CLI end-to-end script |
 | UML class diagram (optional) | done: [docs/UML_Class_Diagram.md](docs/UML_Class_Diagram.md) (Mermaid) |
 | JavaDoc HTML (bonus) | done: `docs/javadoc/index.html` (regenerate with `scripts/javadoc.ps1` / `.sh`) |
-| GitHub repo with readable commits & branches | to do by the author: see [Setup_Instructions.md](docs/Setup_Instructions.md#publishing-to-github) |
+| Readable commits & branches | done locally: one branch per layer, merged into `main` with `--no-ff`, and every commit compiles. Pushing to GitHub: see [Setup_Instructions.md](docs/Setup_Instructions.md#publishing-to-github) |
 | 2-3 minute walkthrough video (optional) | to do by the author: suggested script in [Setup_Instructions.md](docs/Setup_Instructions.md#walkthrough-video-script) |

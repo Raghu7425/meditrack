@@ -140,21 +140,28 @@ and in `C:\Program Files\Java\*\bin`.
 
 ## Publishing to GitHub
 
-The assignment asks for a GitHub repository with readable commits and branches. One way to organise the
-history is one feature branch per layer, merged into `main` with descriptive messages:
+The project already has a local git history organised as one branch per layer, each merged into `main` with
+`--no-ff` so the branch structure stays visible. Every commit compiles on its own.
+
+| Branch | Contents |
+|---|---|
+| `main` | project skeleton (build file, `.gitignore`, `.gitattributes`) and the merges below |
+| `feature/domain-model` | constants, exceptions, validation/date/ID utilities, entities, interfaces, `DataStore<T>` |
+| `feature/services` | `AIHelper`, patient/doctor/appointment services, billing, analytics, persistence |
+| `feature/console-ui` | `Main` console and build/run scripts |
+| `test/test-runner` | `TestRunner` and the CLI end-to-end scripts |
+| `docs/documentation` | README, docs, JavaDoc |
+
+See it with `git log --oneline --graph --all`. To publish it, create an **empty** repository on GitHub
+(no README or licence, so the histories don't conflict), then push `main` and all branches:
 
 ```bash
-git init -b main
-git add .gitignore pom.xml README.md && git commit -m "chore: project skeleton, build config and README"
-git switch -c feature/domain-model
-git add src/main/java/com/airtribe/meditrack/{constants,entity,exception,interfaces} && git commit -m "feat(entity): domain model, enums, exceptions and interfaces"
-git switch main && git merge --no-ff feature/domain-model -m "Merge feature/domain-model"
-# ... repeat for feature/utilities, feature/services, feature/console-ui, test/test-runner, docs/documentation
-git remote add origin https://github.com/<you>/meditrack.git
-git push -u origin main --all
+git remote add origin https://github.com/<your-user>/meditrack.git
+git push -u origin --all
 ```
 
-Do **not** commit `out/`, `target/` or `data/` (already listed in `.gitignore`).
+`out/`, `target/` and `data/` are excluded by `.gitignore`. `.gitattributes` keeps the `.sh` scripts in LF
+line endings so they still run on macOS/Linux after a Windows checkout.
 
 ## Walkthrough video script
 
