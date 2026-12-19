@@ -1,0 +1,9 @@
+com.airtribe.meditrack
+com.airtribe.meditrack.constants
+com.airtribe.meditrack.entity
+com.airtribe.meditrack.exception
+com.airtribe.meditrack.interfaces
+com.airtribe.meditrack.service
+com.airtribe.meditrack.service.billing
+com.airtribe.meditrack.test
+com.airtribe.meditrack.util
